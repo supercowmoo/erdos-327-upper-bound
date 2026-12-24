@@ -1,0 +1,110 @@
+version: "v0.4"
+project:
+  name: "An upper bound for the doubled divisibility condition in Erdős problem 327"
+  description: >-
+    Let f₂(N) be the maximum cardinality of a subset of {1,…,N} in which
+    a+b does not divide 2ab for any distinct members a,b. For all sufficiently
+    large N we prove 10¹² f₂(N) < 714953479244 N. Thus the limit superior of
+    f₂(N)/N is at most 0.714953479244. The proof combines integral and
+    fractional clique certificates on smooth numbers with disjoint classes
+    of multipliers. It does not determine the extremal density.
+  authors: ["supercowmoo"]
+  responsible_maintainers: ["supercowmoo"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B75", "05C69"]
+sources:
+  - title: "Doubled divisibility bound from smooth prefixes and multiplier classes"
+    type: other
+    id: "sha256:5a642875d37808eb105d8dcc5e2fdb0b7bef3c9099a4ddc07c83e1ae0813034c"
+    relationship: formalizes
+    note: >-
+      Research owner's private computational argument and certificate archive.
+      The self-contained proof in this repository checks the needed witnesses
+      and rounds each class contribution down. See PROOF.md for the argument.
+  - title: "Erdős problem 327"
+    type: web discussion
+    contributors:
+      - name: "Paul Erdős"
+        role: problem-proposer
+    id: "https://www.erdosproblems.com/327"
+    location: "https://www.erdosproblems.com/forum/thread/327"
+    relationship: background
+    note: "This work addresses the second condition only."
+  - title: "Upper Bounds for Erdős Problem #327 and its k-Variant"
+    authors: ["Yu Leon Liu"]
+    type: paper
+    id: "https://github.com/leon2k2k2k/Rethlas/blob/622bc663d4212333ade4c4802af1db3da92262c0/research/erdos/erdos_327/writeup.tex"
+    relationship: background
+    note: "Smooth-number approach and the earlier 0.7630 upper bound for k = 2."
+    author_endorsement: not-contacted
+  - title: "Erdős 327 via clique packings on smooth prefixes"
+    type: other
+    id: "https://github.com/Svyable/500/blob/a540b9fb83c0014013efa5b0a5afc70600a6273c/novel/erdos-327-double-cover/README.md"
+    relationship: background
+    note: "Earlier clique method and computational comparison for the doubled case."
+    author_endorsement: not-contacted
+  - title: "Erdős Problem 327, a positive-density improvement and the k ≥ 2 variants"
+    type: other
+    authors: ["Donald Della Pietra"]
+    id: "https://github.com/donalddellapietra/erdos-327-proof/tree/a7201442f71af90a8e7b930f993c8eec69f685cf"
+    relationship: background
+    note: "Lower bounds and an account of Sawin's qualitative solution for k = 2."
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/donalddellapietra/erdos-327-proof/tree/a7201442f71af90a8e7b930f993c8eec69f685cf/lean"
+    relationship: independent
+    note: "Qualitative positive-density lower bound. No use in the upper-bound proof."
+  - id: "https://github.com/Svyable/500/tree/e60b9c958e7ea8b3a88c5f734a7757458ab47434/novel/erdos-327-layers"
+    relationship: independent
+    note: "Prior prime classes for the first condition. Its README points to the separate doubled grid."
+  - id: "https://github.com/Svyable/500/tree/a540b9fb83c0014013efa5b0a5afc70600a6273c/novel/erdos-327-double-cover"
+    relationship: independent
+    note: "The joint Lean theorem gives 0.737265 for k = 2. The larger computational comparison of 0.726486 includes an unformalized tail."
+  - id: "https://github.com/Svyable/500/blob/a540b9fb83c0014013efa5b0a5afc70600a6273c/.github/workflows/erdos327-grid.yml"
+    relationship: independent
+    note: "Separate workflow generating and checking the 0.728907 grid theorem. Not independently replayed here."
+status:
+  scope: >-
+    Uniform eventual inequality, existence and characterization of the maximum,
+    and a rational formulation of the limsup bound for k = 2. No claim of
+    optimality, limiting density, or a resolution of problem 327.
+    Counts refer to the proved development and exclude the deliberate Challenge hole.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        AI agents developed and checked the Lean proof, including arithmetic
+        reflection, certificate compression, and scripts for independent
+        numerical checks and kernel replay.
+      prompting_notes: >-
+        The human directed the research and requested independent falsification
+        attempts and a complete proof without unproved certificate assumptions.
+  notes: >-
+    The human identified by the GitHub handle supercowmoo directed the research
+    and is responsible for maintaining the repository. AI agents produced and
+    verified the Lean proof. They also produced the formal
+    statements, checks, repository and documentation. Earlier candidate
+    discovery used computational search. No solver output is assumed in Lean.
+fidelity:
+  divergences: >-
+    Per-class floors lose a small amount compared with the exact computational
+    density sum. Both give the same stated ceiling at twelve decimal places.
+review:
+  status: agent-reviewed
+  notes: >-
+    AI agents cross-checked the candidate, tested corrupted data and audited
+    the statement and axiom closure. No independent human mathematical review.
+alignment:
+  namespace: Doubled327
+  statements:
+    - source: "PROOF.md, finite-set and upper-limit bounds"
+      lean: "Doubled327.upperBound"
+      module: Solution
+      status: proved
+      note: "Duplicate-free lists enumerate the finite sets. Rational tests express the limsup."

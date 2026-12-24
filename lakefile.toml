@@ -1,0 +1,13 @@
+name = "Doubled327"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution"]
+moreLeanArgs = ["-j1", "-s65536", "-DElab.async=false"]
+
+[[lean_lib]]
+name = "D327"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
